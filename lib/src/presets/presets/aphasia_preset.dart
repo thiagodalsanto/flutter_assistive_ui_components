@@ -1,13 +1,16 @@
-import 'package:flutter/material.dart';
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter_assistive_ui_components/src/helpers/preset_mapper.dart';
 import 'package:flutter_assistive_ui_components/src/helpers/preset_size_multiplier.dart';
 import 'package:flutter_assistive_ui_components/src/models/models.dart';
 import 'package:flutter_assistive_ui_components/src/presets/base_values.dart';
 import 'package:flutter_assistive_ui_components/src/providers/providers.dart';
 
+/// Applies the aphasia-oriented preset to [p].
+///
+/// It uses a medium size multiplier, a 150 ms press delay and consistent
+/// haptic and visual feedback.
 void applyAphasia(UserComponentProvider p) {
-  const defaultAphasiaColor = Colors.deepPurple;
-
   applyPresetSizeMultiplier(p, 1.2);
 
   applyPresetMap(p, {

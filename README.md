@@ -186,7 +186,7 @@ AssistiveUISlider(
 
 | Widget | Prefix | Description |
 | --- | --- | --- |
-| `AssistiveUITextField` | `textfield` | Text field built on `FormBuilderTextField`, with optional password rules. |
+| `AssistiveUITextField` | `textfield` | Text field built on `TextFormField`, with optional password rules. |
 | `AssistiveUIDropdown<T>` | `dropdown` | Generic dropdown with a large touch area. |
 | `AssistiveUITimePicker` | `timepicker` | Button that opens the native `showTimePicker` dialog. |
 

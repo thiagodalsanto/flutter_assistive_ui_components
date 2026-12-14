@@ -1,13 +1,15 @@
-import 'package:flutter/material.dart';
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter_assistive_ui_components/src/helpers/preset_mapper.dart';
 import 'package:flutter_assistive_ui_components/src/helpers/preset_size_multiplier.dart';
 import 'package:flutter_assistive_ui_components/src/models/models.dart';
 import 'package:flutter_assistive_ui_components/src/presets/base_values.dart';
 import 'package:flutter_assistive_ui_components/src/providers/providers.dart';
 
+/// Applies the fine motor preset to [p].
+///
+/// It keeps the size multiplier at `1.0` and turns off the extra feedback.
 void applyFineMotor(UserComponentProvider p) {
-  const defaultFineColor = Colors.blue;
-
   applyPresetSizeMultiplier(p, 1.0);
 
   applyPresetMap(p, {

@@ -4,9 +4,15 @@ import 'package:flutter_assistive_ui_components/src/helpers/preset_applier.dart'
 import 'package:flutter/material.dart';
 import '../component_selection_sheet/component_selection_sheet.dart';
 
+/// Bottom sheet that lists the accessibility presets and the custom mode.
+///
+/// [FloatingAssistiveButton] opens this sheet. Each preset applies its values
+/// to the `UserComponentProvider` of the app.
 class AccessibilityPresetSheet extends StatelessWidget {
+  /// Creates the preset sheet.
   const AccessibilityPresetSheet({super.key});
 
+  /// Human-readable names of the components that the package configures.
   static const List<String> components = [
     "Button",
     "Action Menu",

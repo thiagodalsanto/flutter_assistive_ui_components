@@ -8,6 +8,10 @@ import 'package:flutter_assistive_ui_components/src/helpers/preset_size_multipli
 import 'package:flutter_assistive_ui_components/src/internal/floating_feedback.dart';
 import 'package:flutter_assistive_ui_components/src/providers/providers.dart';
 
+/// Tab bar built from [TabItem] models, with an optional icon per tab.
+///
+/// The widget keeps its own selected index and reports changes through
+/// [onChanged].
 class AssistiveUITabBar extends StatefulWidget {
   final List<TabItem> items;
   final int currentIndex;
@@ -48,7 +52,12 @@ class _AssistiveUITabBarState extends State<AssistiveUITabBar> {
     _index = widget.currentIndex;
   }
 
-  Future<void> _handleTap(int index, bool enableHaptic, bool showFeedback, Duration delay) async {
+  Future<void> _handleTap(
+    int index,
+    bool enableHaptic,
+    bool showFeedback,
+    Duration delay,
+  ) async {
     if (delay > Duration.zero) {
       await Future.delayed(delay);
     }
@@ -71,16 +80,22 @@ class _AssistiveUITabBarState extends State<AssistiveUITabBar> {
 
     final height = getScaledPresetConfig(p, prefix, 'height', widget.height);
     final padding = getScaledPresetConfig(p, prefix, 'padding', widget.padding);
-    final backgroundColor = p.getConfig<Color>("${prefix}_backgroundColor") ?? Colors.white;
-    final inactiveColor = p.getConfig<Color>("${prefix}_inactiveColor") ?? Colors.grey;
-    final enableHaptic = p.getConfig<bool>("${prefix}_enableHaptic") ?? widget.enableHaptic;
-    final showFeedback = p.getConfig<bool>("${prefix}_showFeedback") ?? widget.showFeedback;
+    final backgroundColor =
+        p.getConfig<Color>("${prefix}_backgroundColor") ?? Colors.white;
+    final inactiveColor =
+        p.getConfig<Color>("${prefix}_inactiveColor") ?? Colors.grey;
+    final enableHaptic =
+        p.getConfig<bool>("${prefix}_enableHaptic") ?? widget.enableHaptic;
+    final showFeedback =
+        p.getConfig<bool>("${prefix}_showFeedback") ?? widget.showFeedback;
     final showIcon = p.getConfig<bool>("${prefix}_showIcon") ?? widget.showIcon;
     final pressDelayMs = p.getConfig<double>("${prefix}_pressDelay") ?? 0;
     final pressDelay = Duration(milliseconds: pressDelayMs.toInt());
 
     Color resolveActiveColor(TabItem item) {
-      return item.activeColor ?? p.getConfig<Color>("${prefix}_activeColor") ?? Colors.blue;
+      return item.activeColor ??
+          p.getConfig<Color>("${prefix}_activeColor") ??
+          Colors.blue;
     }
 
     Color resolveInactiveColor(TabItem item) {
@@ -113,7 +128,8 @@ class _AssistiveUITabBarState extends State<AssistiveUITabBar> {
             return Expanded(
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => _handleTap(i, enableHaptic, showFeedback, pressDelay),
+                onTap:
+                    () => _handleTap(i, enableHaptic, showFeedback, pressDelay),
                 child: Padding(
                   padding: EdgeInsets.all(padding),
                   child: Column(
@@ -125,7 +141,11 @@ class _AssistiveUITabBarState extends State<AssistiveUITabBar> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               if (showIcon)
-                                Icon(item.icon, size: 20, color: selected ? activeColor : inactive),
+                                Icon(
+                                  item.icon,
+                                  size: 20,
+                                  color: selected ? activeColor : inactive,
+                                ),
                               if (showIcon) const SizedBox(width: 6),
                               Flexible(
                                 child: Text(
@@ -135,7 +155,9 @@ class _AssistiveUITabBarState extends State<AssistiveUITabBar> {
                                     fontSize:
                                         (height >= 76
                                             ? 18
-                                            : height <= 75 && height > 64 && !showIcon
+                                            : height <= 75 &&
+                                                height > 64 &&
+                                                !showIcon
                                             ? 16
                                             : 14),
                                     color: selected ? activeColor : inactive,

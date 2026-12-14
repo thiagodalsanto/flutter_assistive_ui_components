@@ -8,8 +8,6 @@ import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_assistive_ui_components/src/internal/floating_feedback.dart';
 import 'package:flutter_assistive_ui_components/src/providers/providers.dart';
-import 'package:flutter_form_builder/flutter_form_builder.dart';
-import 'package:form_builder_validators/form_builder_validators.dart';
 
 /// =======================================================
 /// Custom TextField Component
@@ -250,7 +248,7 @@ class _AssistiveUITextFieldState extends State<AssistiveUITextField> {
                     constraints: BoxConstraints(
                       minHeight: widget.isPassword == true ? 0 : height,
                     ),
-                    child: FormBuilderTextField(
+                    child: TextFormField(
                       autofocus: widget.autofocus!,
                       initialValue: widget.initialValue,
                       focusNode: effectiveFocusNode,
@@ -260,22 +258,20 @@ class _AssistiveUITextFieldState extends State<AssistiveUITextField> {
                           (widget.showObscure == true) ? !_isVisible : false,
                       validator:
                           widget.isPassword!
-                              ? FormBuilderValidators.compose([
-                                FormBuilderValidators.required(),
-
-                                (val) {
-                                  if (_hasMinLengthEight == false ||
-                                      _hasOneLowercase == false ||
-                                      _hasOneUppercase == false ||
-                                      _hasOneNumber == false ||
-                                      _hasOneSymbol == false) {
-                                    return widget
-                                        .hintString
-                                        .errorPasswordRequirementsNotMeet;
-                                  }
-                                  return null;
-                                },
-                              ])
+                              ? (val) {
+                                if (val == null ||
+                                    val.isEmpty ||
+                                    _hasMinLengthEight == false ||
+                                    _hasOneLowercase == false ||
+                                    _hasOneUppercase == false ||
+                                    _hasOneNumber == false ||
+                                    _hasOneSymbol == false) {
+                                  return widget
+                                      .hintString
+                                      .errorPasswordRequirementsNotMeet;
+                                }
+                                return null;
+                              }
                               : widget.validator,
                       decoration: InputDecoration(
                         prefixIcon: Icon(widget.prefixIconData),
@@ -323,9 +319,8 @@ class _AssistiveUITextFieldState extends State<AssistiveUITextField> {
                         ),
                       ),
                       textInputAction: widget.textInputAction,
-                      onSubmitted: widget.onSubmitted,
+                      onFieldSubmitted: widget.onSubmitted,
                       onSaved: widget.onSaved,
-                      name: widget.label,
                     ),
                   ),
                   if (widget.isPassword == true && widget.validate) ...[

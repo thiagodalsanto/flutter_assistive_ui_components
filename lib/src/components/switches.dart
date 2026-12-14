@@ -90,18 +90,47 @@ class _AssistiveUISwitchState extends State<AssistiveUISwitch>
   Widget build(BuildContext context) {
     final provider = context.watch<UserComponentProvider>();
 
-    final width = getScaledPresetConfig(provider, prefix, 'width', widget.width);
-    final height = getScaledPresetConfig(provider, prefix, 'height', widget.height);
-    final touchPadding = getScaledPresetConfig(provider, prefix, 'touchPadding', widget.touchPadding);
-    final enableHaptic = provider.getConfig<bool>("${prefix}_enableHaptic") ?? widget.enableHaptic;
-    final showFeedback = provider.getConfig<bool>("${prefix}_showFeedback") ?? widget.showFeedback;
-    final pressDelayMs = provider.getConfig<double>("${prefix}_pressDelay") ?? 0;
-    final activeColor = provider.getConfig<Color>("${prefix}_color") ?? widget.color;
+    final width = getScaledPresetConfig(
+      provider,
+      prefix,
+      'width',
+      widget.width,
+    );
+    final height = getScaledPresetConfig(
+      provider,
+      prefix,
+      'height',
+      widget.height,
+    );
+    final touchPadding = getScaledPresetConfig(
+      provider,
+      prefix,
+      'touchPadding',
+      widget.touchPadding,
+    );
+    final enableHaptic =
+        provider.getConfig<bool>("${prefix}_enableHaptic") ??
+        widget.enableHaptic;
+    final showFeedback =
+        provider.getConfig<bool>("${prefix}_showFeedback") ??
+        widget.showFeedback;
+    final pressDelayMs =
+        provider.getConfig<double>("${prefix}_pressDelay") ?? 0;
+    final activeColor =
+        provider.getConfig<Color>("${prefix}_color") ?? widget.color;
     final pressDelay = Duration(milliseconds: pressDelayMs.toInt());
 
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
-      onTap: isLocked ? null : () => _handleToggle(context, pressDelay, enableHaptic, showFeedback),
+      onTap:
+          isLocked
+              ? null
+              : () => _handleToggle(
+                context,
+                pressDelay,
+                enableHaptic,
+                showFeedback,
+              ),
       onTapDown: (_) => setState(() => _pressed = true),
       onTapUp: (_) => setState(() => _pressed = false),
       onTapCancel: () => setState(() => _pressed = false),
@@ -132,7 +161,12 @@ class _AssistiveUISwitchState extends State<AssistiveUISwitch>
                 onChanged:
                     isLocked
                         ? null
-                        : (_) => _handleToggle(context, pressDelay, enableHaptic, showFeedback),
+                        : (_) => _handleToggle(
+                          context,
+                          pressDelay,
+                          enableHaptic,
+                          showFeedback,
+                        ),
               ),
             ),
           ),

@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
@@ -8,6 +10,9 @@ import 'package:flutter_assistive_ui_components/src/helpers/preset_size_multipli
 import 'package:flutter_assistive_ui_components/src/internal/floating_feedback.dart';
 import 'package:flutter_assistive_ui_components/src/providers/providers.dart';
 
+/// Bottom navigation bar with animated item selection.
+///
+/// It uses `SalomonBottomBarItem` models and keeps its own selected index.
 class AssistiveUIBottomBar extends StatefulWidget {
   final int currentIndex;
   final ValueChanged<int>? onChanged;

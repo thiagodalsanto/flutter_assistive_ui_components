@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
@@ -96,18 +98,51 @@ class _AssistiveUIIconButtonState extends State<AssistiveUIIconButton> {
   Widget build(BuildContext context) {
     final provider = context.watch<UserComponentProvider>();
 
-    final width = getScaledPresetConfig(provider, prefix, 'width', widget.size.width);
-    final height = getScaledPresetConfig(provider, prefix, 'height', widget.size.height);
-    final iconSize = getScaledPresetConfig(provider, prefix, 'iconSize', widget.iconSize);
-    final touchPadding = getScaledPresetConfig(provider, prefix, 'touchPadding', widget.touchPadding);
-    final padding = getScaledPresetConfig(provider, prefix, 'padding', widget.padding);
-    final iconColor = provider.getConfig<Color>("${prefix}_iconColor") ?? widget.iconColor;
+    final width = getScaledPresetConfig(
+      provider,
+      prefix,
+      'width',
+      widget.size.width,
+    );
+    final height = getScaledPresetConfig(
+      provider,
+      prefix,
+      'height',
+      widget.size.height,
+    );
+    final iconSize = getScaledPresetConfig(
+      provider,
+      prefix,
+      'iconSize',
+      widget.iconSize,
+    );
+    final touchPadding = getScaledPresetConfig(
+      provider,
+      prefix,
+      'touchPadding',
+      widget.touchPadding,
+    );
+    final padding = getScaledPresetConfig(
+      provider,
+      prefix,
+      'padding',
+      widget.padding,
+    );
+    final iconColor =
+        provider.getConfig<Color>("${prefix}_iconColor") ?? widget.iconColor;
     final color = provider.getConfig<Color>("${prefix}_color") ?? widget.color;
-    final enableHaptic = provider.getConfig<bool>("${prefix}_enableHaptic") ?? widget.enableHaptic;
-    final showFeedback = provider.getConfig<bool>("${prefix}_showFeedback") ?? widget.showFeedback;
-    final pressDelayMs = provider.getConfig<double>("${prefix}_pressDelay") ?? 0;
+    final enableHaptic =
+        provider.getConfig<bool>("${prefix}_enableHaptic") ??
+        widget.enableHaptic;
+    final showFeedback =
+        provider.getConfig<bool>("${prefix}_showFeedback") ??
+        widget.showFeedback;
+    final pressDelayMs =
+        provider.getConfig<double>("${prefix}_pressDelay") ?? 0;
     final pressDelay = Duration(milliseconds: pressDelayMs.toInt());
-    final borderRadius = provider.getConfig<double>("${prefix}_borderRadius") ?? widget.borderRadius;
+    final borderRadius =
+        provider.getConfig<double>("${prefix}_borderRadius") ??
+        widget.borderRadius;
 
     return Padding(
       padding: EdgeInsets.all(touchPadding),
@@ -116,14 +151,21 @@ class _AssistiveUIIconButtonState extends State<AssistiveUIIconButton> {
         borderRadius: BorderRadius.circular(borderRadius),
         child: InkWell(
           borderRadius: BorderRadius.circular(borderRadius),
-          onTap: () => _handlePress(context, enableHaptic, showFeedback, pressDelay),
+          onTap:
+              () =>
+                  _handlePress(context, enableHaptic, showFeedback, pressDelay),
           child: Padding(
             padding: EdgeInsets.all(padding),
             child: SizedBox(
               width: width,
               height: height,
               child: Center(
-                child: Icon(widget.icon, size: iconSize, color: iconColor, fontWeight: FontWeight.w700),
+                child: Icon(
+                  widget.icon,
+                  size: iconSize,
+                  color: iconColor,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ),

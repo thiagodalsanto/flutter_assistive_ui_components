@@ -1,8 +1,13 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_assistive_ui_components/src/helpers/preset_size_multiplier.dart';
 import 'package:flutter_assistive_ui_components/src/providers/providers.dart';
 
+/// Card with free content and an action bar at the bottom.
+///
+/// The action bar shows a label, an optional icon and an optional callback.
 class AssistiveUITaskCard extends StatelessWidget {
   const AssistiveUITaskCard({
     required this.child,

@@ -1,9 +1,14 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_assistive_ui_components/src/components/base/interactive_state_mixin.dart';
 import 'package:flutter_assistive_ui_components/src/helpers/preset_size_multiplier.dart';
 import 'package:flutter_assistive_ui_components/src/providers/providers.dart';
 
+/// Card with a large value, a title and an optional subtitle.
+///
+/// Use it to show one number, for example the count of open tasks.
 class AssistiveUIOverviewCard extends StatefulWidget {
   final int value;
   final String title;
@@ -37,7 +42,8 @@ class AssistiveUIOverviewCard extends StatefulWidget {
   });
 
   @override
-  State<AssistiveUIOverviewCard> createState() => _AssistiveUIOverviewCardState();
+  State<AssistiveUIOverviewCard> createState() =>
+      _AssistiveUIOverviewCardState();
 }
 
 class _AssistiveUIOverviewCardState extends State<AssistiveUIOverviewCard>
@@ -67,17 +73,35 @@ class _AssistiveUIOverviewCardState extends State<AssistiveUIOverviewCard>
   Widget build(BuildContext context) {
     final provider = context.watch<UserComponentProvider>();
 
-    final height = getScaledPresetConfig(provider, prefix, 'height', widget.height);
-    final touchPadding = getScaledPresetConfig(provider, prefix, 'touchPadding', widget.touchPadding);
+    final height = getScaledPresetConfig(
+      provider,
+      prefix,
+      'height',
+      widget.height,
+    );
+    final touchPadding = getScaledPresetConfig(
+      provider,
+      prefix,
+      'touchPadding',
+      widget.touchPadding,
+    );
     final sizeMultiplier = getPresetSizeMultiplier(provider, prefix);
     final textTheme = Theme.of(context).textTheme;
     final color = provider.getConfig<Color>("${prefix}_color") ?? widget.color;
     final surfaceTintColor =
-        provider.getConfig<Color>("${prefix}_surfaceTintColor") ?? widget.surfaceTintColor;
-    final enableHaptic = provider.getConfig<bool>("${prefix}_enableHaptic") ?? widget.enableHaptic;
-    final showFeedback = provider.getConfig<bool>("${prefix}_showFeedback") ?? widget.showFeedback;
-    final feedbackText = provider.getConfig<String>("${prefix}_feedbackText") ?? widget.feedbackText;
-    final pressDelayMs = provider.getConfig<double>("${prefix}_pressDelay") ?? 0;
+        provider.getConfig<Color>("${prefix}_surfaceTintColor") ??
+        widget.surfaceTintColor;
+    final enableHaptic =
+        provider.getConfig<bool>("${prefix}_enableHaptic") ??
+        widget.enableHaptic;
+    final showFeedback =
+        provider.getConfig<bool>("${prefix}_showFeedback") ??
+        widget.showFeedback;
+    final feedbackText =
+        provider.getConfig<String>("${prefix}_feedbackText") ??
+        widget.feedbackText;
+    final pressDelayMs =
+        provider.getConfig<double>("${prefix}_pressDelay") ?? 0;
     final pressDelay = Duration(milliseconds: pressDelayMs.toInt());
 
     return Padding(
@@ -106,7 +130,9 @@ class _AssistiveUIOverviewCardState extends State<AssistiveUIOverviewCard>
                     widget.value.toString(),
                     style: textTheme.displayMedium?.copyWith(
                       color: surfaceTintColor,
-                      fontSize: (textTheme.displayMedium?.fontSize ?? 0) * sizeMultiplier,
+                      fontSize:
+                          (textTheme.displayMedium?.fontSize ?? 0) *
+                          sizeMultiplier,
                     ),
                   ),
                   SizedBox(width: 16 * sizeMultiplier),
@@ -122,7 +148,9 @@ class _AssistiveUIOverviewCardState extends State<AssistiveUIOverviewCard>
                             widget.title,
                             style: textTheme.titleLarge?.copyWith(
                               color: surfaceTintColor,
-                              fontSize: (textTheme.titleLarge?.fontSize ?? 0) * sizeMultiplier,
+                              fontSize:
+                                  (textTheme.titleLarge?.fontSize ?? 0) *
+                                  sizeMultiplier,
                             ),
                           ),
                           if (widget.subtitle != null) ...[
@@ -131,7 +159,9 @@ class _AssistiveUIOverviewCardState extends State<AssistiveUIOverviewCard>
                               widget.subtitle!,
                               style: textTheme.bodyLarge?.copyWith(
                                 color: surfaceTintColor,
-                                fontSize: (textTheme.bodyLarge?.fontSize ?? 0) * sizeMultiplier,
+                                fontSize:
+                                    (textTheme.bodyLarge?.fontSize ?? 0) *
+                                    sizeMultiplier,
                               ),
                             ),
                           ],

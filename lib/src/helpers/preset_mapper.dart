@@ -1,6 +1,10 @@
 import 'package:flutter_assistive_ui_components/src/models/models.dart';
 import 'package:flutter_assistive_ui_components/src/providers/providers.dart';
 
+/// Writes every non-null value of [presets] into [p].
+///
+/// The map keys are the human-readable component names used by the preset
+/// sheets, for example `Button` or `Alert Dialog`.
 void applyPresetMap(
   UserComponentProvider p,
   Map<String, ComponentPreset> presets,
@@ -66,8 +70,9 @@ void applyPresetMap(
 
     // Propriedades opcionais
     if (preset.days != null) _applyProperty(p, key, 'days', preset.days);
-    if (preset.daySize != null)
+    if (preset.daySize != null) {
       _applyProperty(p, key, 'daySize', preset.daySize);
+    }
   }
 }
 

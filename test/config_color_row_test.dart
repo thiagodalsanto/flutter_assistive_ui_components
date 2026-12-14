@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_assistive_ui_components/src/internal/assistive_button/manual_config_sheet/config_color_row.dart';
@@ -31,16 +33,18 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('mostra o valor inicial em hexadecimal e Aplicar fecha o dialog',
-      (tester) async {
-    await openDialog(tester);
+  testWidgets(
+    'mostra o valor inicial em hexadecimal e Aplicar fecha o dialog',
+    (tester) async {
+      await openDialog(tester);
 
-    expect(find.text('Selecionar cor'), findsOneWidget);
-    expect(find.text('#005C72'), findsOneWidget);
+      expect(find.text('Selecionar cor'), findsOneWidget);
+      expect(find.text('#005C72'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Aplicar'));
-    await tester.pumpAndSettle();
-  });
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Aplicar'));
+      await tester.pumpAndSettle();
+    },
+  );
 
   testWidgets('cores rápidas aplicam o tom escolhido', (tester) async {
     await openDialog(tester);
@@ -69,8 +73,9 @@ void main() {
     expect(picked, const Color(0xFF123456));
   });
 
-  testWidgets('campo hexadecimal sem alfa preserva o alfa atual',
-      (tester) async {
+  testWidgets('campo hexadecimal sem alfa preserva o alfa atual', (
+    tester,
+  ) async {
     await openDialog(tester);
 
     // O quarto slider é o canal A: tap no centro ajusta alfa < 255.

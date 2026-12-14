@@ -55,9 +55,7 @@ class GalleryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Assistive UI Components'),
-      ),
+      appBar: AppBar(title: const Text('Assistive UI Components')),
       endDrawer: AssistiveUISideMenu(
         child: ListView(
           children: const [

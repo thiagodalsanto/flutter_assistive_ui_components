@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
@@ -7,6 +9,9 @@ import 'package:flutter_assistive_ui_components/src/helpers/preset_size_multipli
 import 'package:flutter_assistive_ui_components/src/internal/floating_feedback.dart';
 import 'package:flutter_assistive_ui_components/src/providers/providers.dart';
 
+/// Slider with a large gesture area and a track you can style at runtime.
+///
+/// The widget keeps its own value and reports changes through [onChanged].
 class AssistiveUISlider extends StatefulWidget {
   final double value;
   final ValueChanged<double> onChanged;
@@ -100,12 +105,36 @@ class _AssistiveUISliderState extends State<AssistiveUISlider> {
   Widget build(BuildContext context) {
     final provider = context.watch<UserComponentProvider>();
 
-    final width = getScaledPresetConfig(provider, prefix, 'width', widget.width);
-    final height = getScaledPresetConfig(provider, prefix, 'height', widget.height);
-    final padding = getScaledPresetConfig(provider, prefix, 'padding', widget.padding);
-    final touchPadding = getScaledPresetConfig(provider, prefix, 'touchPadding', widget.touchPadding);
-    final activeColor = provider.getConfig<Color>("${prefix}_activeColor") ?? widget.activeColor;
-    final inactiveColor = provider.getConfig<Color>("${prefix}_inactiveColor") ?? widget.inactiveColor;
+    final width = getScaledPresetConfig(
+      provider,
+      prefix,
+      'width',
+      widget.width,
+    );
+    final height = getScaledPresetConfig(
+      provider,
+      prefix,
+      'height',
+      widget.height,
+    );
+    final padding = getScaledPresetConfig(
+      provider,
+      prefix,
+      'padding',
+      widget.padding,
+    );
+    final touchPadding = getScaledPresetConfig(
+      provider,
+      prefix,
+      'touchPadding',
+      widget.touchPadding,
+    );
+    final activeColor =
+        provider.getConfig<Color>("${prefix}_activeColor") ??
+        widget.activeColor;
+    final inactiveColor =
+        provider.getConfig<Color>("${prefix}_inactiveColor") ??
+        widget.inactiveColor;
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -139,7 +168,10 @@ class _AssistiveUISliderState extends State<AssistiveUISlider> {
                 ),
               ),
               Align(
-                alignment: Alignment(-1 + 2 * ((_value - widget.min) / (widget.max - widget.min)), 0),
+                alignment: Alignment(
+                  -1 + 2 * ((_value - widget.min) / (widget.max - widget.min)),
+                  0,
+                ),
                 child: Container(
                   width: 20,
                   height: 20,
@@ -147,7 +179,13 @@ class _AssistiveUISliderState extends State<AssistiveUISlider> {
                     color: activeColor,
                     shape: BoxShape.circle,
                     border: Border.all(color: activeColor, width: 2),
-                    boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 4, spreadRadius: 1)],
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Colors.black26,
+                        blurRadius: 4,
+                        spreadRadius: 1,
+                      ),
+                    ],
                   ),
                 ),
               ),

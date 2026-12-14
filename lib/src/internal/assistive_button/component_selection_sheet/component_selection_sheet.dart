@@ -25,6 +25,7 @@ import 'package:flutter/material.dart';
 class ComponentSelectionSheet extends StatelessWidget {
   const ComponentSelectionSheet({super.key});
 
+  /// Names of the components that the user can configure.
   static const components = [
     "Button",
     "Big Button",

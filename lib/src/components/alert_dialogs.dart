@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
@@ -7,6 +9,10 @@ import 'package:flutter_assistive_ui_components/src/helpers/preset_size_multipli
 import 'package:flutter_assistive_ui_components/src/internal/floating_feedback.dart';
 import 'package:flutter_assistive_ui_components/src/providers/providers.dart';
 
+/// Alert dialog with large confirm and cancel buttons.
+///
+/// Use it with `showDialog`. When the user taps a button, the dialog closes
+/// and calls [onConfirm] or [onCancel].
 class AssistiveUIAlertDialog extends StatefulWidget {
   final String title;
   final String content;
@@ -109,34 +115,84 @@ class _AssistiveUIAlertDialogState extends State<AssistiveUIAlertDialog> {
 
     final provider = context.watch<UserComponentProvider>();
 
-    width = getScaledPresetConfig(provider, prefix, 'width', widget.width)
-        .clamp(0.0, MediaQuery.sizeOf(context).width - 32);
-    padding = getScaledPresetConfig(provider, prefix, 'padding', widget.padding);
-    borderRadius = provider.getConfig<double>("${prefix}_borderRadius") ?? widget.borderRadius;
-    backgroundColor = provider.getConfig<Color>("${prefix}_backgroundColor") ?? widget.backgroundColor;
-    titleColor = provider.getConfig<Color>("${prefix}_titleColor") ?? widget.titleColor;
-    contentColor = provider.getConfig<Color>("${prefix}_contentColor") ?? widget.contentColor;
-    enableHaptic = provider.getConfig<bool>("${prefix}_enableHaptic") ?? widget.enableHaptic;
-    showFeedback = provider.getConfig<bool>("${prefix}_showFeedback") ?? widget.showFeedback;
-    feedbackText = provider.getConfig<String>("${prefix}_feedbackText") ?? widget.feedbackText;
+    width = getScaledPresetConfig(
+      provider,
+      prefix,
+      'width',
+      widget.width,
+    ).clamp(0.0, MediaQuery.sizeOf(context).width - 32);
+    padding = getScaledPresetConfig(
+      provider,
+      prefix,
+      'padding',
+      widget.padding,
+    );
+    borderRadius =
+        provider.getConfig<double>("${prefix}_borderRadius") ??
+        widget.borderRadius;
+    backgroundColor =
+        provider.getConfig<Color>("${prefix}_backgroundColor") ??
+        widget.backgroundColor;
+    titleColor =
+        provider.getConfig<Color>("${prefix}_titleColor") ?? widget.titleColor;
+    contentColor =
+        provider.getConfig<Color>("${prefix}_contentColor") ??
+        widget.contentColor;
+    enableHaptic =
+        provider.getConfig<bool>("${prefix}_enableHaptic") ??
+        widget.enableHaptic;
+    showFeedback =
+        provider.getConfig<bool>("${prefix}_showFeedback") ??
+        widget.showFeedback;
+    feedbackText =
+        provider.getConfig<String>("${prefix}_feedbackText") ??
+        widget.feedbackText;
     final pressDelayMs =
-        provider.getConfig<num>("${prefix}_pressDelay")?.toInt() ?? widget.pressDelay.inMilliseconds;
+        provider.getConfig<num>("${prefix}_pressDelay")?.toInt() ??
+        widget.pressDelay.inMilliseconds;
     pressDelay = Duration(milliseconds: pressDelayMs);
-    confirmWidth = getScaledPresetConfig(provider, prefix, 'confirmWidth', widget.confirmWidth);
-    confirmHeight = getScaledPresetConfig(provider, prefix, 'confirmHeight', widget.confirmHeight);
+    confirmWidth = getScaledPresetConfig(
+      provider,
+      prefix,
+      'confirmWidth',
+      widget.confirmWidth,
+    );
+    confirmHeight = getScaledPresetConfig(
+      provider,
+      prefix,
+      'confirmHeight',
+      widget.confirmHeight,
+    );
     confirmBorderRadius =
-        provider.getConfig<double>("${prefix}_confirmRadius") ?? widget.confirmBorderRadius;
+        provider.getConfig<double>("${prefix}_confirmRadius") ??
+        widget.confirmBorderRadius;
     confirmBackgroundColor =
-        provider.getConfig<Color>("${prefix}_confirmBg") ?? widget.confirmBackgroundColor;
+        provider.getConfig<Color>("${prefix}_confirmBg") ??
+        widget.confirmBackgroundColor;
     confirmTextColor =
-        provider.getConfig<Color>("${prefix}_confirmTextColor") ?? widget.confirmTextColor;
-    cancelWidth = getScaledPresetConfig(provider, prefix, 'cancelWidth', widget.cancelWidth);
-    cancelHeight = getScaledPresetConfig(provider, prefix, 'cancelHeight', widget.cancelHeight);
+        provider.getConfig<Color>("${prefix}_confirmTextColor") ??
+        widget.confirmTextColor;
+    cancelWidth = getScaledPresetConfig(
+      provider,
+      prefix,
+      'cancelWidth',
+      widget.cancelWidth,
+    );
+    cancelHeight = getScaledPresetConfig(
+      provider,
+      prefix,
+      'cancelHeight',
+      widget.cancelHeight,
+    );
     cancelBorderRadius =
-        provider.getConfig<double>("${prefix}_cancelRadius") ?? widget.cancelBorderRadius;
+        provider.getConfig<double>("${prefix}_cancelRadius") ??
+        widget.cancelBorderRadius;
     cancelBackgroundColor =
-        provider.getConfig<Color>("${prefix}_cancelBg") ?? widget.cancelBackgroundColor;
-    cancelTextColor = provider.getConfig<Color>("${prefix}_cancelTextColor") ?? widget.cancelTextColor;
+        provider.getConfig<Color>("${prefix}_cancelBg") ??
+        widget.cancelBackgroundColor;
+    cancelTextColor =
+        provider.getConfig<Color>("${prefix}_cancelTextColor") ??
+        widget.cancelTextColor;
   }
 
   Future<void> _handleCancel() async {
@@ -194,7 +250,10 @@ class _AssistiveUIAlertDialogState extends State<AssistiveUIAlertDialog> {
           borderRadius: BorderRadius.circular(radius),
           onTap: onTap,
           child: Center(
-            child: Text(text, style: TextStyle(color: textColor, fontWeight: FontWeight.w500)),
+            child: Text(
+              text,
+              style: TextStyle(color: textColor, fontWeight: FontWeight.w500),
+            ),
           ),
         ),
       ),
@@ -208,7 +267,9 @@ class _AssistiveUIAlertDialogState extends State<AssistiveUIAlertDialog> {
     return Dialog(
       backgroundColor: backgroundColor,
       insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(borderRadius)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(borderRadius),
+      ),
       elevation: 12,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: width),
@@ -222,66 +283,66 @@ class _AssistiveUIAlertDialogState extends State<AssistiveUIAlertDialog> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                Text(
-                  widget.title,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: titleColor,
-                    fontStyle: widget.titleStyle,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                if (widget.contentWidget case final content?)
-                  ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxHeight: MediaQuery.sizeOf(context).height * 0.6,
-                    ),
-                    child: SingleChildScrollView(child: content),
-                  )
-                else
                   Text(
-                    widget.content,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: contentColor,
-                      fontStyle: widget.contentStyle,
+                    widget.title,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: titleColor,
+                      fontStyle: widget.titleStyle,
                     ),
                   ),
-                const SizedBox(height: 20),
-                Divider(height: 1, color: theme.colorScheme.outlineVariant),
-                const SizedBox(height: 12),
-                if (widget.actions case final actions?)
-                  Wrap(
-                    alignment: widget.actionsAlignment,
-                    spacing: 8,
-                    runSpacing: 4,
-                    children: actions,
-                  )
-                else
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      _buildButton(
-                        text: widget.cancelText,
-                        width: cancelWidth,
-                        height: cancelHeight,
-                        radius: cancelBorderRadius,
-                        bgColor: cancelBackgroundColor,
-                        textColor: cancelTextColor,
-                        onTap: _handleCancel,
+                  const SizedBox(height: 20),
+                  if (widget.contentWidget case final content?)
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight: MediaQuery.sizeOf(context).height * 0.6,
                       ),
-                      const SizedBox(width: 10),
-                      _buildButton(
-                        text: widget.confirmText,
-                        width: confirmWidth,
-                        height: confirmHeight,
-                        radius: confirmBorderRadius,
-                        bgColor: confirmBackgroundColor,
-                        textColor: confirmTextColor,
-                        onTap: _handleConfirm,
+                      child: SingleChildScrollView(child: content),
+                    )
+                  else
+                    Text(
+                      widget.content,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: contentColor,
+                        fontStyle: widget.contentStyle,
                       ),
-                    ],
-                  ),
+                    ),
+                  const SizedBox(height: 20),
+                  Divider(height: 1, color: theme.colorScheme.outlineVariant),
+                  const SizedBox(height: 12),
+                  if (widget.actions case final actions?)
+                    Wrap(
+                      alignment: widget.actionsAlignment,
+                      spacing: 8,
+                      runSpacing: 4,
+                      children: actions,
+                    )
+                  else
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        _buildButton(
+                          text: widget.cancelText,
+                          width: cancelWidth,
+                          height: cancelHeight,
+                          radius: cancelBorderRadius,
+                          bgColor: cancelBackgroundColor,
+                          textColor: cancelTextColor,
+                          onTap: _handleCancel,
+                        ),
+                        const SizedBox(width: 10),
+                        _buildButton(
+                          text: widget.confirmText,
+                          width: confirmWidth,
+                          height: confirmHeight,
+                          radius: confirmBorderRadius,
+                          bgColor: confirmBackgroundColor,
+                          textColor: confirmTextColor,
+                          onTap: _handleConfirm,
+                        ),
+                      ],
+                    ),
                 ],
               ),
             ),

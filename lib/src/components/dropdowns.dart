@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
@@ -104,16 +106,42 @@ class _AssistiveUIDropdownState<T> extends State<AssistiveUIDropdown<T>> {
     final provider = context.watch<UserComponentProvider>();
     final GlobalKey dropdownKey = GlobalKey();
 
-    final width = getScaledPresetConfig(provider, prefix, 'width', widget.width);
-    final height = getScaledPresetConfig(provider, prefix, 'height', widget.height);
-    final touchPadding = getScaledPresetConfig(provider, prefix, 'touchPadding', widget.touchPadding);
-    final padding = getScaledPresetConfig(provider, prefix, 'padding', widget.padding);
+    final width = getScaledPresetConfig(
+      provider,
+      prefix,
+      'width',
+      widget.width,
+    );
+    final height = getScaledPresetConfig(
+      provider,
+      prefix,
+      'height',
+      widget.height,
+    );
+    final touchPadding = getScaledPresetConfig(
+      provider,
+      prefix,
+      'touchPadding',
+      widget.touchPadding,
+    );
+    final padding = getScaledPresetConfig(
+      provider,
+      prefix,
+      'padding',
+      widget.padding,
+    );
     final color = provider.getConfig<Color>("${prefix}_color") ?? widget.color;
-    final listColor = provider.getConfig<Color>("${prefix}_listColor") ?? widget.listColor;
-    final enableHaptic = provider.getConfig<bool>("${prefix}_enableHaptic") ?? widget.enableHaptic;
-    final showFeedback = provider.getConfig<bool>("${prefix}_showFeedback") ?? widget.showFeedback;
+    final listColor =
+        provider.getConfig<Color>("${prefix}_listColor") ?? widget.listColor;
+    final enableHaptic =
+        provider.getConfig<bool>("${prefix}_enableHaptic") ??
+        widget.enableHaptic;
+    final showFeedback =
+        provider.getConfig<bool>("${prefix}_showFeedback") ??
+        widget.showFeedback;
     final pressDelayMs =
-        provider.getConfig<double>("${prefix}_pressDelay") ?? widget.pressDelay.inMilliseconds;
+        provider.getConfig<double>("${prefix}_pressDelay") ??
+        widget.pressDelay.inMilliseconds;
     final pressDelay = Duration(milliseconds: pressDelayMs.toInt());
 
     return GestureDetector(
@@ -135,14 +163,25 @@ class _AssistiveUIDropdownState<T> extends State<AssistiveUIDropdown<T>> {
               isExpanded: true,
               initialValue: _currentValue,
               items: widget.items,
-              onChanged: (v) => _handleChange(v, enableHaptic, showFeedback, pressDelay),
+              onChanged:
+                  (v) =>
+                      _handleChange(v, enableHaptic, showFeedback, pressDelay),
               icon: widget.icon,
               decoration: InputDecoration(
                 isDense: true,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: (height - 24) / 2),
-                border: OutlineInputBorder(borderSide: BorderSide(color: color)),
-                enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: color)),
-                focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: color, width: 2)),
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: (height - 24) / 2,
+                ),
+                border: OutlineInputBorder(
+                  borderSide: BorderSide(color: color),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: color),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: color, width: 2),
+                ),
               ),
             ),
           ),

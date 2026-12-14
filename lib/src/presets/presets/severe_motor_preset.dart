@@ -1,13 +1,16 @@
-import 'package:flutter/material.dart';
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter_assistive_ui_components/src/helpers/preset_mapper.dart';
 import 'package:flutter_assistive_ui_components/src/helpers/preset_size_multiplier.dart';
 import 'package:flutter_assistive_ui_components/src/models/models.dart';
 import 'package:flutter_assistive_ui_components/src/presets/base_values.dart';
 import 'package:flutter_assistive_ui_components/src/providers/providers.dart';
 
+/// Applies the severe motor preset to [p].
+///
+/// It uses the largest size multiplier, a 300 ms press delay and consistent
+/// haptic and visual feedback.
 void applySevereMotor(UserComponentProvider p) {
-  const defaultSevereColor = Colors.deepOrange;
-
   applyPresetSizeMultiplier(p, 1.4);
 
   applyPresetMap(p, {

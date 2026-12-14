@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_assistive_ui_components/src/helpers/preset_size_multiplier.dart';
@@ -42,26 +44,46 @@ class AssistiveUIProgressIndicator extends StatefulWidget {
     this.labelColor = Colors.black,
   });
   @override
-  State<AssistiveUIProgressIndicator> createState() => _AssistiveUIProgressIndicatorState();
+  State<AssistiveUIProgressIndicator> createState() =>
+      _AssistiveUIProgressIndicatorState();
 }
 
-class _AssistiveUIProgressIndicatorState extends State<AssistiveUIProgressIndicator> {
+class _AssistiveUIProgressIndicatorState
+    extends State<AssistiveUIProgressIndicator> {
   static const String prefix = "linearprogress";
 
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<UserComponentProvider>();
 
-    final height = getScaledPresetConfig(provider, prefix, 'height', widget.height);
-    final width = getScaledPresetConfig(provider, prefix, 'width', widget.width);
-    final borderRadius = provider.getConfig<double>("${prefix}_borderRadius") ?? widget.borderRadius;
+    final height = getScaledPresetConfig(
+      provider,
+      prefix,
+      'height',
+      widget.height,
+    );
+    final width = getScaledPresetConfig(
+      provider,
+      prefix,
+      'width',
+      widget.width,
+    );
+    final borderRadius =
+        provider.getConfig<double>("${prefix}_borderRadius") ??
+        widget.borderRadius;
     final color = provider.getConfig<Color>("${prefix}_color") ?? widget.color;
-    final valueColor = provider.getConfig<Color>("${prefix}_valueColor") ?? widget.valueColor;
-    final showLabel = provider.getConfig<bool>("${prefix}_showLabel") ?? widget.showLabel;
+    final valueColor =
+        provider.getConfig<Color>("${prefix}_valueColor") ?? widget.valueColor;
+    final showLabel =
+        provider.getConfig<bool>("${prefix}_showLabel") ?? widget.showLabel;
     final animated = provider.getConfig<bool>("${prefix}_animated") ?? true;
-    final durationMs = provider.getConfig<double>("${prefix}_animationDuration") ?? 300;
-    final borderColor = provider.getConfig<Color>("${prefix}_borderColor") ?? widget.borderColor;
-    final labelColor = provider.getConfig<Color>("${prefix}_labelColor") ?? widget.labelColor;
+    final durationMs =
+        provider.getConfig<double>("${prefix}_animationDuration") ?? 300;
+    final borderColor =
+        provider.getConfig<Color>("${prefix}_borderColor") ??
+        widget.borderColor;
+    final labelColor =
+        provider.getConfig<Color>("${prefix}_labelColor") ?? widget.labelColor;
 
     Widget buildBar(double val) {
       return Container(
@@ -105,7 +127,11 @@ class _AssistiveUIProgressIndicatorState extends State<AssistiveUIProgressIndica
           top: (height / 2) - 8,
           child: Text(
             "${(widget.value! * 100).toInt()}%",
-            style: TextStyle(color: labelColor, fontWeight: FontWeight.bold, fontSize: 18),
+            style: TextStyle(
+              color: labelColor,
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
           ),
         ),
       ],

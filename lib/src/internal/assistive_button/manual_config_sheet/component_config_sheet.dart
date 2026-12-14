@@ -11,9 +11,15 @@ import 'package:provider/provider.dart';
 import 'package:flutter_assistive_ui_components/src/providers/providers.dart';
 import 'package:flutter_assistive_ui_components/src/internal/assistive_text_pt.dart';
 
+/// Bottom sheet with the manual configuration of one component.
+///
+/// It shows a row for each property of the component, for example size,
+/// colors, haptics and press delay.
 class ComponentConfigSheet extends StatefulWidget {
+  /// Name of the component to configure, for example `Button`.
   final String component;
 
+  /// Creates the sheet for [component].
   const ComponentConfigSheet({super.key, required this.component});
 
   @override
