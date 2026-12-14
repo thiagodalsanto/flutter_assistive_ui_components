@@ -1,12 +1,6 @@
 # Changelog
 
-## 1.2.1
-- README restructured to the pub.dev layout: features, requirements,
-  installation, getting started, component catalog with runtime prefixes,
-  runtime configuration keys, presets, models, API reference and
-  troubleshooting. Defaults and feedback texts now match the code.
-- Added the `example` app: one runnable gallery with one file per widget group
-  (buttons, form controls, navigation, feedback and cards).
+## 1.2.2
 - Documented the public API with dartdoc: the documented part of the API went
   from 13.8% to 39.5%. The library file, models, presets, provider, helpers and
   every widget class now have documentation comments.
@@ -16,6 +10,14 @@
 - Fixed unused variables and formatting. `flutter analyze` and `dart format`
   now report no issues.
 - The package passes all pub.dev checks (160/160 with pana 0.23.19).
+
+## 1.2.1
+- README restructured to the pub.dev layout: features, requirements,
+  installation, getting started, component catalog with runtime prefixes,
+  runtime configuration keys, presets, models, API reference and
+  troubleshooting. Defaults and feedback texts now match the code.
+- Added the `example` app: one runnable gallery with one file per widget group
+  (buttons, form controls, navigation, feedback and cards).
 
 ## 1.2.0
 - Color editor rebuilt for the Custom (Personalizado) mode: every color row

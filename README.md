@@ -32,7 +32,7 @@ Add the package to your app:
 
 ```yaml
 dependencies:
-  flutter_assistive_ui_components: ^1.2.1
+  flutter_assistive_ui_components: ^1.2.2
 ```
 
 For a local copy:
