@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.1
+- README restructured to the pub.dev layout: features, requirements,
+  installation, getting started, component catalog with runtime prefixes,
+  runtime configuration keys, presets, models, API reference and
+  troubleshooting. Defaults and feedback texts now match the code.
+- Added the `example` app: one runnable gallery with one file per widget group
+  (buttons, form controls, navigation, feedback and cards).
+
 ## 1.2.0
 - Color editor rebuilt for the Custom (Personalizado) mode: every color row
   (component colors and font colors alike) now opens a full RGB editor with

@@ -1,24 +1,41 @@
 # Flutter Assistive UI Components
 
-A Flutter package of assistive components for interfaces used by people with fine motor difficulties.
+A Flutter package with assistive widgets for apps used by people with fine motor
+difficulties. Every widget has a large touch target, optional haptic feedback,
+optional visual feedback and a runtime configuration layer that can change size
+and colors without a restart.
 
-It provides larger, more touch-tolerant widgets that can be configured at runtime, with support for haptic feedback, visual feedback, activation delay, and accessibility presets.
+The package also includes accessibility presets for fine motor, aphasia and
+severe motor profiles, and a draggable button that opens the configuration UI.
 
 ## Features
 
-- Touch-tolerant UI components with configurable size, padding, and colors.
-- Runtime configuration through `UserComponentProvider`.
-- Optional haptic feedback for interactive elements.
-- Optional floating visual feedback messages.
-- Optional activation delay through `pressDelay`.
-- Accessibility presets for fine motor, severe motor, and aphasia-oriented configurations.
-- A draggable floating assistive button that opens the runtime configuration UI.
+- Touch-tolerant widgets with configurable size, padding, colors and delays.
+- Runtime configuration through `UserComponentProvider`, with no app restart.
+- Optional haptic feedback and floating visual feedback on every interactive widget.
+- Optional activation delay (`pressDelay`), useful for users with tremor.
+- Accessibility presets: `fine_motor`, `aphasia` and `severe_motor`.
+- `FloatingAssistiveButton`: a draggable button that opens the preset and
+  configuration sheets.
+- Widgets keep their own state and also report changes through callbacks.
+
+## Requirements
+
+- Dart SDK `^3.7.0`
+- Flutter `>=3.22.0`
+- Haptics have an effect only on devices that support them. Other platforms
+  ignore the calls.
 
 ## Installation
 
-Add the package to the Flutter app that will use it.
+Add the package to your app:
 
-For a local package:
+```yaml
+dependencies:
+  flutter_assistive_ui_components: ^1.2.1
+```
+
+For a local copy:
 
 ```yaml
 dependencies:
@@ -26,23 +43,22 @@ dependencies:
     path: ../flutter_assistive_ui_components
 ```
 
-If the package is published, use the published version instead:
-
-```yaml
-dependencies:
-  flutter_assistive_ui_components: ^0.0.1
-```
-
 Then import it:
 
 ```dart
-import 'package:flutter/material.dart';
 import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 ```
 
-## Provider Setup
+The package exports `Provider` and `ChangeNotifierProvider` from the
+[`provider`](https://pub.dev/packages/provider) package, and
+`SalomonBottomBarItem` from
+[`salomon_bottom_bar`](https://pub.dev/packages/salomon_bottom_bar). You do not
+need to add `provider` as a direct dependency to use this package.
 
-The package reads runtime configuration values from `UserComponentProvider`. Wrap the application, or the part of the application that uses the assistive components, with `ChangeNotifierProvider`.
+## Getting started
+
+Every widget reads configuration from `UserComponentProvider`. Wrap the app, or
+the part of the app that uses the widgets, with `ChangeNotifierProvider`:
 
 ```dart
 void main() {
@@ -55,252 +71,62 @@ void main() {
 }
 ```
 
-Example:
-
-```dart
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: const HomePage(),
-    );
-  }
-}
-```
-
-## Floating Assistive Button
-
-`FloatingAssistiveButton` is the entry point for the runtime configuration UI. Because it renders a `Positioned` widget, place it inside a `Stack`.
-
-```dart
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
-        children: [
-          const Center(
-            child: Text('Your app content'),
-          ),
-          FloatingAssistiveButton(
-            enabled: true,
-            initialPosition: const Offset(24, 80),
-            child: const Icon(
-              Icons.accessibility_new,
-              color: Colors.white,
-              size: 32,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-```
-
-## Basic Assistive Button
-
-Use `AssistiveUIButton` when you need a larger, touch-friendly button with optional icon, feedback, haptics, and activation delay.
+Then use any widget:
 
 ```dart
 AssistiveUIButton(
   label: 'Save',
   icon: Icons.check,
-  size: const Size(220, 64),
-  touchPadding: 20,
   enableHaptic: true,
   showFeedback: true,
   feedbackText: 'Saved',
-  onPressed: () {
-    debugPrint('Saved');
-  },
-)
-```
-
-## Basic Screen Example
-
-```dart
-class ExampleScreen extends StatefulWidget {
-  const ExampleScreen({super.key});
-
-  @override
-  State<ExampleScreen> createState() => _ExampleScreenState();
-}
-
-class _ExampleScreenState extends State<ExampleScreen> {
-  bool accepted = false;
-  bool notifications = false;
-  double volume = 0.5;
-  String option = 'A';
-  TimeOfDay? selectedTime;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Assistive UI Example')),
-      body: Stack(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AssistiveUIButton(
-                  label: 'Continue',
-                  icon: Icons.arrow_forward,
-                  enableHaptic: true,
-                  showFeedback: true,
-                  onPressed: () {},
-                ),
-                AssistiveUICheckbox(
-                  initialChecked: accepted,
-                  onChanged: (value) => setState(() => accepted = value),
-                ),
-                AssistiveUISwitch(
-                  value: notifications,
-                  onChanged: (value) => setState(() => notifications = value),
-                ),
-                AssistiveUISlider(
-                  value: volume,
-                  onChanged: (value) => setState(() => volume = value),
-                ),
-                AssistiveUIDropdown<String>(
-                  value: option,
-                  items: const [
-                    DropdownMenuItem(value: 'A', child: Text('Option A')),
-                    DropdownMenuItem(value: 'B', child: Text('Option B')),
-                  ],
-                  onChanged: (value) => setState(() => option = value),
-                ),
-                AssistiveUITimePicker(
-                  value: selectedTime,
-                  onChanged: (value) => setState(() => selectedTime = value),
-                ),
-              ],
-            ),
-          ),
-          FloatingAssistiveButton(
-            enabled: true,
-            initialPosition: const Offset(24, 80),
-            child: const Icon(Icons.tune, color: Colors.white),
-          ),
-        ],
-      ),
-    );
-  }
-}
-```
-
-## Runtime Configuration
-
-Every component uses local constructor values first, then reads global runtime overrides from `UserComponentProvider` when that component supports the key.
-
-Use `setConfig` to update a component at runtime:
-
-```dart
-final provider = Provider.of<UserComponentProvider>(context, listen: false);
-
-provider.setConfig('button_width', 260.0);
-provider.setConfig('button_height', 72.0);
-provider.setConfig('button_enableHaptic', true);
-provider.setConfig('button_showFeedback', true);
-provider.setConfig('button_pressDelay', 250.0);
-provider.setConfig('button_color', Colors.indigo);
-```
-
-Runtime keys follow this pattern:
-
-```text
-<componentPrefix>_<property>
-```
-
-For example:
-
-- `button_width`
-- `button_touchPadding`
-- `checkbox_scale`
-- `textfield_color`
-- `timepicker_fontSize`
-
-Provider delay values are stored as milliseconds using `double` or `num` values. Constructor delay values use `Duration`.
-
-## Accessibility Presets
-
-The package includes preset functions that write predefined values into `UserComponentProvider`.
-
-```dart
-final provider = Provider.of<UserComponentProvider>(context, listen: false);
-
-applyFineMotor(provider);
-applyAphasia(provider);
-applySevereMotor(provider);
-```
-
-You can also use the helper below from inside a modal or sheet context:
-
-```dart
-applyPreset(context, 'fine_motor');
-applyPreset(context, 'aphasia');
-applyPreset(context, 'severe_motor');
-```
-
-## Runtime Configuration Keys
-
-| Component | Prefix | Runtime properties |
-| --- | --- | --- |
-| `AssistiveUIButton` | `button` | `width`, `height`, `fontSize`, `touchPadding`, `padding`, `color`, `fontColor`, `enableHaptic`, `showFeedback`, `feedbackText`, `pressDelay`, `iconEnabled`, `icon` |
-| `AssistiveUIIconButton` | `iconbutton` | `width`, `height`, `iconSize`, `touchPadding`, `padding`, `iconColor`, `color`, `enableHaptic`, `showFeedback`, `pressDelay`, `borderRadius` |
-| `AssistiveUICheckbox` | `checkbox` | `scale`, `padding`, `touchPadding`, `color`, `enableHaptic`, `showFeedback`, `pressDelay` |
-| `AssistiveUIRadio` | `radio` | `size`, `touchPadding`, `padding`, `color`, `enableHaptic`, `showFeedback`, `pressDelay` |
-| `AssistiveUISlider` | `slider` | `width`, `height`, `padding`, `touchPadding`, `activeColor`, `inactiveColor` |
-| `AssistiveUISwitch` | `switch` | `width`, `height`, `touchPadding`, `enableHaptic`, `showFeedback`, `pressDelay`, `color` |
-| `AssistiveUITextField` | `textfield` | `height`, `width`, `touchPadding`, `padding`, `pressDelay`, `enableHaptic`, `showFeedback`, `color` |
-| `AssistiveUIDropdown` | `dropdown` | `width`, `height`, `touchPadding`, `padding`, `color`, `listColor`, `enableHaptic`, `showFeedback`, `pressDelay` |
-| `AssistiveUITimePicker` | `timepicker` | `width`, `height`, `touchPadding`, `fontSize`, `padding`, `color`, `fontColor`, `enableHaptic`, `showFeedback`, `pressDelay` |
-| `AssistiveUIProgressIndicator` | `linearprogress` | `height`, `width`, `borderRadius`, `color`, `valueColor`, `showLabel`, `animated`, `animationDuration`, `borderColor`, `labelColor` |
-| `AssistiveUITabBar` | `tabbar` | `height`, `padding`, `backgroundColor`, `inactiveColor`, `activeColor`, `enableHaptic`, `showFeedback`, `showIcon`, `pressDelay` |
-| `AssistiveUIBottomBar` | `bottombar` | `backgroundColor`, `inactiveColor`, `enableHaptic`, `showFeedback`, `pressDelay`, `opacity`, `itemPaddingVertical`, `itemPaddingHorizontal`, `margin` |
-| `AssistiveUIAlertDialog` | `alertdialog` | `width`, `padding`, `borderRadius`, `backgroundColor`, `titleColor`, `contentColor`, `enableHaptic`, `showFeedback`, `confirmWidth`, `confirmHeight`, `confirmRadius`, `confirmBg`, `confirmTextColor`, `cancelWidth`, `cancelHeight`, `cancelRadius`, `cancelBg`, `cancelTextColor` |
-
-## Components
-
-### AssistiveUIButton
-
-A large touch-friendly button with optional icon, haptic feedback, visual feedback, and activation delay.
-
-```dart
-AssistiveUIButton(
-  label: 'Continue',
   onPressed: () {},
 )
 ```
 
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `label` | `String` | Required | Button text. |
-| `onPressed` | `VoidCallback?` | Required | Called when the button is activated. |
-| `icon` | `IconData?` | `null` | Optional icon displayed before the label. |
-| `fontColor` | `Color` | `Colors.white` | Text and icon color. |
-| `size` | `Size` | `Size(200, 56)` | Button width and height. |
-| `fontSize` | `double` | `16` | Label font size. |
-| `touchPadding` | `double` | `16` | Extra outer tappable padding. |
-| `padding` | `double` | `0` | Internal horizontal content padding. |
-| `pressDelay` | `Duration` | `Duration.zero` | Delay before activation. |
-| `enableHaptic` | `bool` | `false` | Enables haptic feedback. |
-| `hapticDuration` | `Duration` | `30 ms` | Time reserved for haptic feedback. |
-| `showFeedback` | `bool` | `false` | Shows floating visual feedback. |
-| `feedbackText` | `String` | `Button pressed` | Feedback message. |
+## Example app
 
-### AssistiveUIIconButton
+The [`example`](example) folder contains a complete app that shows every widget.
+It has one file per widget group:
 
-A touch-friendly icon button with configurable size, color, radius, haptics, feedback, and activation delay.
+| File | Contents |
+| --- | --- |
+| [`example/lib/main.dart`](example/lib/main.dart) | App shell, provider, preset buttons, side menu and floating button. |
+| [`example/lib/examples/buttons_example.dart`](example/lib/examples/buttons_example.dart) | `AssistiveUIButton`, `AssistiveUIBigButton`, `AssistiveUITextButton`, `AssistiveUIIconButton`, `AssistiveUIActionMenu`. |
+| [`example/lib/examples/form_example.dart`](example/lib/examples/form_example.dart) | Checkbox, radio, switch, slider, dropdown, text field and time picker. |
+| [`example/lib/examples/navigation_example.dart`](example/lib/examples/navigation_example.dart) | Tab bar, bottom bar and side menu. |
+| [`example/lib/examples/feedback_example.dart`](example/lib/examples/feedback_example.dart) | Progress indicator, alert dialog, overview card and task card. |
+
+Run it with:
+
+```bash
+cd example
+flutter pub get
+flutter run
+```
+
+## Components
+
+Prefix is the key used in the runtime configuration, for example
+`button_width`. See [Runtime configuration](#runtime-configuration).
+
+### Buttons
+
+| Widget | Prefix | Description |
+| --- | --- | --- |
+| `AssistiveUIButton` | `button` | Elevated button with optional icon, haptics, feedback and press delay. |
+| `AssistiveUIBigButton` | `bigbutton` | Full-width button with a larger default height (80). |
+| `AssistiveUITextButton` | `textbutton` | Text button with the same behavior as `AssistiveUIButton`. |
+| `AssistiveUIIconButton` | `iconbutton` | Icon-only button with configurable size, radius and icon size. |
+| `AssistiveUIActionMenu` | `actionmenu` | Floating menu: one main button that opens a list of icon actions. |
 
 ```dart
+AssistiveUIButton(
+  label: 'Continue',
+  icon: Icons.arrow_forward,
+  onPressed: () {},
+)
+
 AssistiveUIIconButton(
   icon: Icons.add,
   iconColor: Colors.white,
@@ -309,321 +135,150 @@ AssistiveUIIconButton(
   iconSize: 28,
   onPressed: () {},
 )
+
+AssistiveUIActionMenu(
+  label: 'Actions',
+  children: [
+    AssistiveUIActionMenuItem(
+      label: 'Share',
+      icon: Icons.share,
+      onPressed: () {},
+    ),
+  ],
+)
 ```
 
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `icon` | `IconData` | Required | Icon to display. |
-| `onPressed` | `VoidCallback?` | Required | Called when activated. |
-| `iconColor` | `Color` | Required | Icon color. |
-| `color` | `Color` | Required | Button background color. |
-| `size` | `Size` | Required | Button width and height. |
-| `iconSize` | `double` | Required | Icon size. |
-| `touchPadding` | `double` | `0` | Extra outer tappable padding. |
-| `padding` | `double` | `0` | Internal padding. |
-| `borderRadius` | `double` | `8` | Rounded corner radius. |
-| `pressDelay` | `Duration` | `Duration.zero` | Delay before activation. |
-| `enableHaptic` | `bool` | `true` | Enables haptic feedback. |
-| `hapticDuration` | `Duration` | `0 ms` | Time reserved for haptic feedback. |
-| `showFeedback` | `bool` | `true` | Shows floating visual feedback. |
-| `feedbackText` | `String` | `Icon button pressed` | Feedback message. |
+### Selection controls
 
-### AssistiveUICheckbox
-
-A scalable checkbox with a larger touch target, optional haptics, and optional feedback messages.
+| Widget | Prefix | Description |
+| --- | --- | --- |
+| `AssistiveUICheckbox` | `checkbox` | Checkbox with a scalable visual and its own checked state. |
+| `AssistiveUIRadio<T>` | `radio` | Generic radio button controlled by `value` and `groupValue`. |
+| `AssistiveUISwitch` | `switch` | Switch with a large touch area and press animation. |
+| `AssistiveUISlider` | `slider` | Slider with a large gesture area and configurable track. |
 
 ```dart
 AssistiveUICheckbox(
   initialChecked: false,
   onChanged: (checked) {},
 )
-```
 
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `onChanged` | `ValueChanged<bool>?` | Required | Called when the checked state changes. |
-| `initialChecked` | `bool` | `false` | Initial checked state. |
-| `scale` | `double` | `1.4` | Visual checkbox scale. |
-| `touchPadding` | `double` | `16` | Extra outer tappable padding. |
-| `color` | `Color` | `Colors.blue` | Checked fill color. |
-| `padding` | `double` | `8` | Internal padding. |
-| `enableHaptic` | `bool` | `false` | Enables haptic feedback. |
-| `pressDelay` | `Duration` | `Duration.zero` | Delay before toggling. |
-| `hapticDuration` | `Duration` | `30 ms` | Time reserved for haptic feedback. |
-| `showFeedback` | `bool` | `false` | Shows floating visual feedback. |
-| `feedbackTextOnCheck` | `String` | `Checked` | Message after checking. |
-| `feedbackTextOnUncheck` | `String` | `Unchecked` | Message after unchecking. |
-
-### AssistiveUIRadio<T>
-
-A generic radio button with configurable size, color, touch padding, haptics, and feedback.
-
-```dart
 AssistiveUIRadio<String>(
   value: 'yes',
   groupValue: selectedValue,
   onChanged: (value) {},
 )
-```
 
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `value` | `T` | Required | Value represented by this radio option. |
-| `groupValue` | `T` | Required | Currently selected value in the radio group. |
-| `onChanged` | `ValueChanged<T>?` | Required | Called with `value` when selected. |
-| `size` | `double` | `16` | Radio visual scale reference. |
-| `color` | `Color` | `Colors.blue` | Selected color. |
-| `touchPadding` | `double` | `8` | Extra outer tappable padding. |
-| `padding` | `double` | `0` | Internal padding. |
-| `pressDelay` | `Duration` | `Duration.zero` | Delay before selection. |
-| `enableHaptic` | `bool` | `false` | Enables haptic feedback. |
-| `hapticDuration` | `Duration` | `30 ms` | Time reserved for haptic feedback. |
-| `showFeedback` | `bool` | `false` | Shows floating visual feedback. |
-
-### AssistiveUISlider
-
-A custom slider with a large gesture area and configurable dimensions and colors.
-
-```dart
-AssistiveUISlider(
-  value: value,
-  min: 0,
-  max: 100,
-  onChanged: (nextValue) {},
-)
-```
-
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `value` | `double` | Required | Current slider value. |
-| `onChanged` | `ValueChanged<double>` | Required | Called when the value changes. |
-| `width` | `double` | `300` | Slider track width. |
-| `height` | `double` | `8` | Slider track height. |
-| `padding` | `double` | `16` | Internal padding. |
-| `touchPadding` | `double` | `8` | Extra outer gesture padding. |
-| `enableHaptic` | `bool` | `false` | Enables haptic feedback. |
-| `hapticDuration` | `Duration` | `30 ms` | Time reserved for haptic feedback. |
-| `showFeedback` | `bool` | `false` | Shows floating visual feedback. |
-| `min` | `double` | `0.0` | Minimum value. |
-| `max` | `double` | `1.0` | Maximum value. |
-| `divisions` | `double` | `100` | Logical division count. |
-| `inactiveColor` | `Color` | `Colors.grey` | Inactive track color. |
-| `activeColor` | `Color` | `Colors.blue` | Active track and thumb color. |
-| `pressDelay` | `Duration` | `Duration.zero` | Delay before activation. |
-
-### AssistiveUISwitch
-
-A scalable switch with larger touch tolerance, optional haptic feedback, and optional visual feedback.
-
-```dart
 AssistiveUISwitch(
   value: enabled,
   onChanged: (value) {},
 )
-```
 
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `value` | `bool` | Required | Current switch value. |
-| `onChanged` | `ValueChanged<bool>?` | Required | Called when the value changes. |
-| `width` | `double` | `72` | Switch width. |
-| `height` | `double` | `40` | Switch height. |
-| `touchPadding` | `double` | `16` | Extra outer tappable padding. |
-| `pressDelay` | `Duration` | `Duration.zero` | Delay before toggling. |
-| `enableHaptic` | `bool` | `false` | Enables haptic feedback. |
-| `hapticDuration` | `Duration` | `30 ms` | Time reserved for haptic feedback. |
-| `showFeedback` | `bool` | `false` | Shows floating visual feedback. |
-| `color` | `Color` | `Colors.blue` | Active color. |
-
-### AssistiveUITextField
-
-A configurable text field with larger touch area, focus handling, optional haptics, and visual feedback.
-
-```dart
-final controller = TextEditingController();
-
-AssistiveUITextField(
-  label: 'Name',
-  controller: controller,
-)
-```
-
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `label` | `String` | Required | Input label. |
-| `controller` | `TextEditingController` | Required | Text controller. |
-| `height` | `double` | `56` | Field height. |
-| `width` | `double` | `200` | Field width. |
-| `touchPadding` | `double` | `12` | Extra outer tappable padding. |
-| `padding` | `double` | `8` | Internal content padding. |
-| `pressDelay` | `Duration` | `Duration.zero` | Delay before requesting focus. |
-| `enableHaptic` | `bool` | `false` | Enables haptic feedback. |
-| `hapticDuration` | `Duration` | `30 ms` | Time reserved for haptic feedback. |
-| `showFeedback` | `bool` | `false` | Shows floating visual feedback. |
-| `feedbackText` | `String` | `Textfield Activated` | Feedback message. |
-| `color` | `Color` | `Colors.blue` | Focused border color. |
-| `focusNode` | `FocusNode?` | `null` | Optional external focus node. |
-
-### AssistiveUIDropdown<T>
-
-A generic dropdown with larger touch area, configurable colors, haptics, feedback, and delayed selection.
-
-```dart
-AssistiveUIDropdown<String>(
-  value: selected,
-  items: const [
-    DropdownMenuItem(value: 'one', child: Text('One')),
-    DropdownMenuItem(value: 'two', child: Text('Two')),
-  ],
+AssistiveUISlider(
+  value: 50,
+  min: 0,
+  max: 100,
   onChanged: (value) {},
 )
 ```
 
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `value` | `T` | Required | Current selected value. |
-| `items` | `List<DropdownMenuItem<T>>` | Required | Dropdown options. |
-| `onChanged` | `ValueChanged<T>?` | Required | Called when a value is selected. |
-| `width` | `double` | `200` | Dropdown width. |
-| `height` | `double` | `56` | Dropdown height. |
-| `touchPadding` | `double` | `8` | Extra outer tappable padding. |
-| `padding` | `double` | `0` | Internal padding. |
-| `pressDelay` | `Duration` | `Duration.zero` | Delay before selection handling. |
-| `enableHaptic` | `bool` | `false` | Enables haptic feedback. |
-| `hapticDuration` | `Duration` | `30 ms` | Time reserved for haptic feedback. |
-| `showFeedback` | `bool` | `false` | Shows floating visual feedback. |
-| `color` | `Color` | `Colors.blue` | Border color. |
-| `listColor` | `Color` | `Colors.white` | Dropdown menu background color. |
-| `feedbackText` | `String` | `Dropdown Selected` | Feedback message. |
-| `icon` | `Widget` | `Icon(Icons.arrow_drop_down)` | Dropdown icon. |
+### Inputs
 
-### AssistiveUITimePicker
-
-A touch-friendly time picker trigger that opens Flutter's native `showTimePicker`.
+| Widget | Prefix | Description |
+| --- | --- | --- |
+| `AssistiveUITextField` | `textfield` | Text field built on `FormBuilderTextField`, with optional password rules. |
+| `AssistiveUIDropdown<T>` | `dropdown` | Generic dropdown with a large touch area. |
+| `AssistiveUITimePicker` | `timepicker` | Button that opens the native `showTimePicker` dialog. |
 
 ```dart
+AssistiveUITextField(
+  label: 'Email',
+  textInputAction: TextInputAction.next,
+  onSaved: (value) {},
+)
+
+AssistiveUIDropdown<String>(
+  value: selected,
+  items: const [
+    DropdownMenuItem(value: 'a', child: Text('Option A')),
+    DropdownMenuItem(value: 'b', child: Text('Option B')),
+  ],
+  onChanged: (value) {},
+)
+
 AssistiveUITimePicker(
   value: selectedTime,
   onChanged: (time) {},
 )
 ```
 
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `value` | `TimeOfDay?` | `null` | Current selected time. |
-| `onChanged` | `ValueChanged<TimeOfDay>?` | `null` | Called when a time is selected. |
-| `label` | `String` | `Select Time` | Text shown when no time is selected. |
-| `width` | `double` | `200` | Picker trigger width. |
-| `height` | `double` | `56` | Picker trigger height. |
-| `fontSize` | `double` | `16` | Label and icon size reference. |
-| `touchPadding` | `double` | `8` | Extra outer tappable padding. |
-| `padding` | `double` | `0` | Horizontal content padding. |
-| `pressDelay` | `Duration` | `Duration.zero` | Delay before opening the picker. |
-| `enableHaptic` | `bool` | `false` | Enables haptic feedback. |
-| `hapticDuration` | `Duration` | `30 ms` | Time reserved for haptic feedback. |
-| `showFeedback` | `bool` | `false` | Shows floating visual feedback after selection. |
-| `color` | `Color` | `Colors.white` | Trigger background color. |
-| `fontColor` | `Color` | `Colors.black` | Label and icon color. |
+Notes for `AssistiveUITextField`:
 
-### AssistiveUIProgressIndicator
+- `label`, `onSaved` and `textInputAction` are required.
+- Set `isPassword: true` to show the password rule hints. The rules come from
+  `PasswordHintString`, and the field uses a fixed height for this layout.
+- A normal field sizes by its content. Inside a scroll view, give it a bounded
+  height, as the example does with `SizedBox`.
 
-A configurable linear progress indicator with optional animation and label.
+### Navigation
 
-```dart
-AssistiveUIProgressIndicator(
-  value: 0.65,
-  showLabel: true,
-)
-```
-
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `value` | `double?` | `null` | Progress value from `0.0` to `1.0`; `null` renders an empty bar. |
-| `valueColor` | `Color?` | `Colors.white` | Filled progress color. |
-| `height` | `double` | `8` | Bar height. |
-| `width` | `double` | `200` | Bar width. |
-| `color` | `Color?` | `Colors.blue` | Track background color. |
-| `borderRadius` | `double` | `8` | Bar corner radius. |
-| `showLabel` | `bool` | `false` | Shows a percentage label. |
-| `isAnimated` | `bool` | `true` | Animates value changes. |
-| `animationDuration` | `double?` | `null` | Animation duration in milliseconds. |
-| `borderColor` | `Color` | `Colors.black` | Border color. |
-| `labelColor` | `Color?` | `Colors.black` | Percentage label color. |
-
-### AssistiveUITabBar
-
-A custom tab bar using `TabItem` models, large touch areas, optional icons, haptics, and feedback.
+| Widget | Prefix | Description |
+| --- | --- | --- |
+| `AssistiveUITabBar` | `tabbar` | Tab bar with optional icons, an active underline and its own index. |
+| `AssistiveUIBottomBar` | `bottombar` | Bottom bar with animated item selection. |
+| `AssistiveUISideMenu` | `sidemenu` | `Drawer` wrapper that scales its content with the preset. |
 
 ```dart
 AssistiveUITabBar(
-  currentIndex: currentIndex,
+  currentIndex: index,
   items: [
     TabItem(label: 'Home', icon: Icons.home),
     TabItem(label: 'Settings', icon: Icons.settings),
   ],
   onChanged: (index) {},
 )
-```
 
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `items` | `List<TabItem>` | Required | Tab items to render. |
-| `currentIndex` | `int` | Required | Initially selected index. |
-| `onChanged` | `ValueChanged<int>?` | Required | Called when a tab is selected. |
-| `height` | `double` | `64` | Tab bar height. |
-| `padding` | `double` | `8` | Padding inside each tab. |
-| `enableHaptic` | `bool` | `true` | Enables haptic feedback. |
-| `showIcon` | `bool` | `true` | Shows each tab icon. |
-| `showFeedback` | `bool` | `true` | Shows floating visual feedback. |
-| `pressDelay` | `Duration` | `Duration.zero` | Delay before changing tabs. |
-
-### AssistiveUIBottomBar
-
-A touch-friendly bottom navigation bar built on top of `salomon_bottom_bar`.
-
-```dart
 AssistiveUIBottomBar(
-  currentIndex: currentIndex,
+  currentIndex: index,
   items: [
     SalomonBottomBarItem(
       icon: const Icon(Icons.home),
       title: const Text('Home'),
       selectedColor: Colors.blue,
     ),
-    SalomonBottomBarItem(
-      icon: const Icon(Icons.settings),
-      title: const Text('Settings'),
-      selectedColor: Colors.green,
-    ),
   ],
   onChanged: (index) {},
 )
 ```
 
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `currentIndex` | `int` | Required | Initially selected index. |
-| `items` | `List<SalomonBottomBarItem>` | Required | Bottom bar items. |
-| `onChanged` | `ValueChanged<int>?` | Required | Called when an item is selected. |
-| `backgroundColor` | `Color` | `Color.fromARGB(50, 243, 243, 243)` | Bar background color. |
-| `inactiveColor` | `Color` | `Colors.grey` | Unselected item color. |
-| `curve` | `Curve` | `Curves.easeInQuint` | Selection animation curve. |
-| `animationDuration` | `Duration` | `Duration.zero` | Selection animation duration. |
-| `selectedColorOpacity` | `double` | `0.2` | Selected item background opacity. |
-| `itemPaddingHorizontal` | `double` | `16` | Horizontal item padding. |
-| `itemPaddingVertical` | `double` | `12` | Vertical item padding. |
-| `margin` | `double` | `0` | Outer margin. |
-| `itemShape` | `ShapeBorder` | `StadiumBorder()` | Selected item shape. |
-| `enableHaptic` | `bool` | `true` | Enables haptic feedback. |
-| `showFeedback` | `bool` | `true` | Shows floating visual feedback. |
-| `pressDelay` | `Duration` | `Duration.zero` | Delay before changing tabs. |
-
-### AssistiveUIAlertDialog
-
-A configurable alert dialog with large action buttons, customizable colors, haptics, feedback, and activation delay.
+Use `AssistiveUISideMenu` as the `drawer` or `endDrawer` of a `Scaffold`:
 
 ```dart
-showDialog(
+Scaffold(
+  endDrawer: AssistiveUISideMenu(
+    child: ListView(
+      children: const [
+        ListTile(leading: Icon(Icons.home), title: Text('Home')),
+      ],
+    ),
+  ),
+  body: ...,
+)
+```
+
+### Feedback, dialogs and cards
+
+| Widget | Prefix | Description |
+| --- | --- | --- |
+| `AssistiveUIProgressIndicator` | `linearprogress` | Linear progress bar with animation and an optional percentage label. |
+| `AssistiveUIAlertDialog` | `alertdialog` | Dialog with large confirm and cancel buttons. |
+| `AssistiveUIOverviewCard` | `overviewcard` | Card with a large value, a title and an optional subtitle. |
+| `AssistiveUITaskCard` | `taskcard` | Card with free content and an action bar at the bottom. |
+
+```dart
+AssistiveUIProgressIndicator(value: 0.65, showLabel: true)
+
+showDialog<void>(
   context: context,
   builder: (_) => AssistiveUIAlertDialog(
     title: 'Delete item?',
@@ -632,49 +287,38 @@ showDialog(
     cancelText: 'Cancel',
     onConfirm: () {},
   ),
-);
+)
+
+AssistiveUIOverviewCard(
+  value: 12,
+  title: 'Open tasks',
+  subtitle: 'Today',
+  onPressed: () {},
+)
+
+AssistiveUITaskCard(
+  actionBarText: 'Open',
+  actionBarColor: Colors.blue.shade100,
+  actionBarIcon: Icons.arrow_forward,
+  child: const Text('Task content'),
+)
 ```
 
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `title` | `String` | `Title` | Dialog title. |
-| `content` | `String` | `Content` | Dialog body text. |
-| `confirmText` | `String` | `OK` | Confirm button text. |
-| `cancelText` | `String` | `Cancel` | Cancel button text. |
-| `feedbackText` | `String?` | `null` | Custom feedback message. |
-| `titleColor` | `Color` | `Colors.black` | Title color. |
-| `contentColor` | `Color` | `Colors.black87` | Content color. |
-| `backgroundColor` | `Color` | `Colors.white` | Dialog background color. |
-| `titleStyle` | `FontStyle` | `FontStyle.normal` | Title font style. |
-| `contentStyle` | `FontStyle` | `FontStyle.normal` | Content font style. |
-| `onConfirm` | `VoidCallback?` | `null` | Called after confirmation. |
-| `onCancel` | `VoidCallback?` | `null` | Called after cancellation. |
-| `enableHaptic` | `bool` | `true` | Enables haptic feedback. |
-| `showFeedback` | `bool` | `true` | Shows floating visual feedback. |
-| `width` | `double` | `300` | Dialog width. |
-| `padding` | `double` | `16` | Dialog padding. |
-| `borderRadius` | `double` | `16` | Dialog corner radius. |
-| `pressDelay` | `Duration` | `Duration.zero` | Delay before button action. |
-| `confirmWidth` | `double` | `110` | Confirm button width. |
-| `confirmHeight` | `double` | `40` | Confirm button height. |
-| `confirmBorderRadius` | `double` | `8` | Confirm button radius. |
-| `confirmBackgroundColor` | `Color` | `Colors.blue` | Confirm button background color. |
-| `confirmTextColor` | `Color` | `Colors.white` | Confirm button text color. |
-| `cancelWidth` | `double` | `110` | Cancel button width. |
-| `cancelHeight` | `double` | `40` | Cancel button height. |
-| `cancelBorderRadius` | `double` | `8` | Cancel button radius. |
-| `cancelBackgroundColor` | `Color` | `Colors.grey` | Cancel button background color. |
-| `cancelTextColor` | `Color` | `Colors.white` | Cancel button text color. |
+### Floating assistive button
 
-### FloatingAssistiveButton
-
-A draggable floating button that opens the assistive runtime configuration sheets.
+`FloatingAssistiveButton` opens the accessibility preset sheet. It renders a
+`Positioned` widget, so it must be a child of a `Stack`.
 
 ```dart
-FloatingAssistiveButton(
-  enabled: true,
-  initialPosition: const Offset(24, 80),
-  child: const Icon(Icons.accessibility_new, color: Colors.white),
+Stack(
+  children: [
+    const Center(child: Text('Your app content')),
+    const FloatingAssistiveButton(
+      enabled: true,
+      initialPosition: Offset(24, 80),
+      child: Icon(Icons.accessibility_new, color: Colors.white),
+    ),
+  ],
 )
 ```
 
@@ -685,22 +329,155 @@ FloatingAssistiveButton(
 | `initialPosition` | `Offset` | Required | Initial `left` and `top` position inside the parent `Stack`. |
 | `size` | `double` | `72` | Button width and height. |
 | `color` | `Color` | `Colors.blue` | Button base color. |
+| `navigatorKey` | `GlobalKey<NavigatorState>?` | `null` | Navigator used to open the sheet. |
 
-## Supporting Models
+## Runtime configuration
 
-### TabItem
+Each widget reads its values in this order:
 
-Used by `AssistiveUITabBar`.
+1. Global configuration from `UserComponentProvider`.
+2. Constructor values of the widget.
+3. Values defined in the widget code.
+
+Runtime keys follow this pattern:
+
+```text
+<componentPrefix>_<property>
+```
+
+For example:
+
+```dart
+final provider = Provider.of<UserComponentProvider>(context, listen: false);
+
+provider.setConfig('button_width', 260.0);
+provider.setConfig('button_height', 72.0);
+provider.setConfig('button_color', Colors.indigo);
+provider.setConfig('button_enableHaptic', true);
+provider.setConfig('button_showFeedback', true);
+provider.setConfig('button_pressDelay', 250.0);
+```
+
+Delay keys are stored as milliseconds with a `num` value. Constructor delay
+values use `Duration`.
+
+`clearConfigs()` removes every runtime value and goes back to the constructor
+values:
+
+```dart
+provider.clearConfigs();
+```
+
+### Configuration keys per component
+
+| Widget | Prefix | Configurable properties |
+| --- | --- | --- |
+| `AssistiveUIButton` | `button` | `width`, `height`, `fontSize`, `touchPadding`, `padding`, `color`, `fontColor`, `enableHaptic`, `showFeedback`, `feedbackText`, `pressDelay`, `iconEnabled`, `icon` |
+| `AssistiveUIBigButton` | `bigbutton` | Same keys as `button`. |
+| `AssistiveUITextButton` | `textbutton` | Same keys as `button`. |
+| `AssistiveUIIconButton` | `iconbutton` | `width`, `height`, `iconSize`, `touchPadding`, `padding`, `iconColor`, `color`, `borderRadius`, `enableHaptic`, `showFeedback`, `pressDelay` |
+| `AssistiveUIActionMenu` | `actionmenu` | `width`, `height`, `itemSize`, `iconSize`, `fontSize`, `spacing`, `padding`, `buttonPadding`, `labelIconSpacing`, `borderRadius`, `color`, `fontColor`, `enableHaptic`, `showFeedback`, `pressDelay`, `hapticDuration`, `elevation` |
+| `AssistiveUICheckbox` | `checkbox` | `scale`, `padding`, `touchPadding`, `color`, `enableHaptic`, `showFeedback`, `pressDelay` |
+| `AssistiveUIRadio` | `radio` | `size`, `padding`, `touchPadding`, `color`, `enableHaptic`, `showFeedback`, `pressDelay` |
+| `AssistiveUISwitch` | `switch` | `width`, `height`, `touchPadding`, `color`, `enableHaptic`, `showFeedback`, `pressDelay` |
+| `AssistiveUISlider` | `slider` | `width`, `height`, `padding`, `touchPadding`, `activeColor`, `inactiveColor` |
+| `AssistiveUITextField` | `textfield` | `width`, `height`, `touchPadding`, `padding`, `color`, `enableHaptic`, `showFeedback`, `pressDelay` |
+| `AssistiveUIDropdown` | `dropdown` | `width`, `height`, `touchPadding`, `padding`, `color`, `listColor`, `enableHaptic`, `showFeedback`, `pressDelay` |
+| `AssistiveUITimePicker` | `timepicker` | `width`, `height`, `fontSize`, `touchPadding`, `padding`, `color`, `fontColor`, `enableHaptic`, `showFeedback`, `pressDelay` |
+| `AssistiveUIProgressIndicator` | `linearprogress` | `width`, `height`, `borderRadius`, `color`, `valueColor`, `showLabel`, `animated`, `animationDuration`, `borderColor`, `labelColor` |
+| `AssistiveUITabBar` | `tabbar` | `height`, `padding`, `backgroundColor`, `activeColor`, `inactiveColor`, `showIcon`, `enableHaptic`, `showFeedback`, `pressDelay` |
+| `AssistiveUIBottomBar` | `bottombar` | `backgroundColor`, `inactiveColor`, `opacity`, `itemPaddingVertical`, `itemPaddingHorizontal`, `margin`, `enableHaptic`, `showFeedback`, `pressDelay` |
+| `AssistiveUIAlertDialog` | `alertdialog` | `width`, `padding`, `borderRadius`, `backgroundColor`, `titleColor`, `contentColor`, `feedbackText`, `pressDelay`, `enableHaptic`, `showFeedback`, `confirmWidth`, `confirmHeight`, `confirmRadius`, `confirmBg`, `confirmTextColor`, `cancelWidth`, `cancelHeight`, `cancelRadius`, `cancelBg`, `cancelTextColor` |
+| `AssistiveUIOverviewCard` | `overviewcard` | `height`, `touchPadding`, `color`, `surfaceTintColor`, `feedbackText`, `pressDelay`, `enableHaptic`, `showFeedback` |
+| `AssistiveUITaskCard` | `taskcard` | `padding`, `actionBarHeight`, `backgroundColor`, `actionBarColor` |
+| `AssistiveUISideMenu` | `sidemenu` | `width`, `backgroundColor` |
+
+## Accessibility presets
+
+A preset writes a full set of values into the provider. Presets are exported
+from the package root.
+
+```dart
+final provider = Provider.of<UserComponentProvider>(context, listen: false);
+
+applyFineMotor(provider);
+applyAphasia(provider);
+applySevereMotor(provider);
+```
+
+`applyPreset` does the same and also closes the current route, so call it from
+a modal or a sheet:
+
+```dart
+applyPreset(context, 'fine_motor');
+```
+
+Valid names are `fine_motor`, `aphasia` and `severe_motor`. Any other value
+throws `ArgumentError`.
+
+### Size multiplier
+
+Presets change a size multiplier, not the constructor values. To scale a
+component group yourself:
+
+```dart
+applyPresetSizeMultiplier(provider, 1.4);
+```
+
+To start the custom mode, where the base value of each widget is kept:
+
+```dart
+applyCustomPreset(context);
+```
+
+The multiplier key is `<prefix>_presetSizeMultiplier`. The custom mode uses
+`<prefix>_multiplier_<property>` for each property. The prefixes that scale are
+listed in `presetScalableComponentPrefixes`.
+
+`getScaledPresetConfig` resolves one property with both multipliers applied.
+
+## Supporting models
+
+### `TabItem`
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `String` | Required | Tab label. |
 | `icon` | `IconData` | Required | Tab icon. |
-| `activeColor` | `Color?` | `null` | Optional selected color for this item. |
-| `inactiveColor` | `Color?` | `null` | Optional unselected color for this item. |
+| `activeColor` | `Color?` | `null` | Selected color for this item. |
+| `inactiveColor` | `Color?` | `null` | Unselected color for this item. |
 
-### ComponentPreset
+### `PasswordHintString`
 
-Used to define reusable preset values that can be applied to `UserComponentProvider`.
+Text shown by the password rule hints, plus the error message:
+`hasMinLengthEight`, `hasOneLowercase`, `hasOneUppercase`, `hasOneNumber`,
+`hasOneSymbol` and `errorPasswordRequirementsNotMeet`.
 
-`ComponentPreset` includes optional fields such as `width`, `height`, `fontSize`, `iconSize`, `scale`, `touchPadding`, `padding`, `pressDelay`, `enableHaptic`, `showFeedback`, `color`, `fontColor`, `activeColor`, `inactiveColor`, `iconColor`, `borderRadius`, `hapticDuration`, `showLabel`, `isAnimated`, `animationDuration`, `valueColor`, `borderColor`, `labelColor`, `backgroundColor`, `titleColor`, `contentColor`, dialog button properties, bottom bar spacing properties, `size`, and `listColor`.
+### `ComponentPreset`
+
+Data class with optional values for a preset: size, padding, delays, colors,
+dialog button properties, spacing and so on. It is used to describe preset
+values in one object.
+
+## API reference
+
+Full API documentation: <https://pub.dev/documentation/flutter_assistive_ui_components/latest/>.
+
+## Troubleshooting
+
+- **`ProviderNotFoundException`**: wrap the app, or the screen, with
+  `ChangeNotifierProvider(create: (_) => UserComponentProvider())`.
+- **`FloatingAssistiveButton` does not show**: it must be a child of a `Stack`.
+- **Feedback text is not updated**: the widget reads feedback text from the
+  provider only for the components listed in the configuration table.
+- **Delay has no effect**: provider delay keys use milliseconds, not `Duration`.
+
+## Contributing
+
+1. Open an issue before a large change.
+2. Keep the code style of the project (`flutter analyze` must pass).
+3. Update `CHANGELOG.md` and, when needed, the `example` app.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
